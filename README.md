@@ -9,10 +9,23 @@
 [![NDK](https://img.shields.io/badge/NDK-25.2.9519653-green)](https://developer.android.com/ndk/downloads)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/yhz61010/androidshowcase/badge)](https://www.codefactor.io/repository/github/yhz61010/androidshowcase)
+[![AI-Assisted](https://img.shields.io/badge/AI--Assisted_Since-2026--03--26-blueviolet)](#ai-assisted-development)
 
 An Android kotlin showcase project by using Jetpack Compose UI.
 
 Using `Android + Jetpack Compose UI + Kotlin + ktlint + Detekt + Gradle Kotlin DSL + Version Catalog(TOML)`
+
+## AI-Assisted Development
+
+> **Since `2026-03-26`, this project has officially adopted AI-assisted development and code review.**
+
+That date marks commit [`b2b1eb7`](../../commit/b2b1eb7) ("Add framework documentation and local IDE settings"), which brought the AI collaboration setup into version control. From that point on, features, refactorings and reviews have been carried out with AI agents in the loop, driven by specifications that live next to the code:
+
+- [`CLAUDE.md`](CLAUDE.md) - repository guide for Claude Code: build commands, module architecture, MVI/navigation conventions and the project-specific pitfalls.
+- [`00-skills/`](00-skills) - the framework and coding standard of this project, the general Android specification, and the project generator skill (added on `2026-04-01`, renamed from `.skills/` on `2026-04-02`).
+- `.claude/settings.local.json` - the agent tool permissions used while working on this repository.
+
+Conventions in effect: commit messages and code comments are written in English, while newly authored project documentation (`CLAUDE.md`, `00-skills/`) is written in Chinese.
 
 ## Attention
 Project configurations:
