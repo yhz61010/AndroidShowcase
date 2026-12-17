@@ -2,7 +2,6 @@ import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import io.gitlab.arturbosch.detekt.Detekt
-import org.jlleitschuh.gradle.ktlint.KtlintExtension
 import java.util.Locale
 
 // =====================================
@@ -79,6 +78,7 @@ plugins {
 
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint.gradle)
+    alias(libs.plugins.spotless)
     alias(libs.plugins.benmanes.versions)
     // alias(libs.plugins.vcu)
     jacoco
@@ -123,31 +123,36 @@ allprojects {
                 .get()
                 .pluginId,
     )
-    configure<KtlintExtension> {
-        version.set(
-            rootProject.libs.versions.ktlint
-                .asProvider()
-                .get(),
-        )
-    }
-
     apply(
         plugin =
             rootProject.libs.plugins.detekt
                 .get()
                 .pluginId,
     )
-    // or
-    // apply {
-    //     plugin(rootProject.libs.plugins.detekt.get().pluginId)
-    // }
+    apply(
+        plugin =
+            rootProject.libs.plugins.spotless
+                .get()
+                .pluginId,
+    )
+
+    val ktlintVersion =
+        rootProject.libs.versions.ktlint
+            .asProvider()
+            .get()
+    spotless {
+        kotlin {
+            target("src/**/*.kt")
+            ktlint(ktlintVersion)
+        }
+    }
 
     detekt {
         config.from(files("$rootDir/config/detekt.yml"))
 
         parallel = true
 
-        // By default, detekt does not check test source set and gradle specific files,
+        // By default, detekt does not check test source set and Gradle specific files,
         // so hey have to be added manually.
         source.from(
             files(
@@ -160,14 +165,12 @@ allprojects {
         )
     }
 
-    // Ktlint configuration for sub-projects
     ktlint {
+        version.set(ktlintVersion)
         verbose.set(true)
         android.set(true)
+        outputToConsole.set(true)
         ignoreFailures.set(false)
-
-        // Uncomment below line and run .\gradlew ktlintCheck to see check ktlint experimental rules
-        // enableExperimentalRules.set(true)
 
         reporters {
             reporter(
@@ -239,11 +242,6 @@ subprojects {
     ) {
         configureLibrary()
     }
-
-}
-
-tasks.register<Delete>("clean") {
-    delete(rootProject.layout.buildDirectory)
 }
 
 /**
@@ -462,7 +460,7 @@ tasks.withType<Detekt>().configureEach {
         // similar to the console output, contains issue signature to manually edit baseline files
         txt.required.set(true)
         // standardized SARIF format (https://sarifweb.azurewebsites.net/)
-        // to support integrations with Github Code Scanning
+        // to support integrations with GitHub Code Scanning
         sarif.required.set(true)
         // simple Markdown format
         md.required.set(true)
@@ -472,7 +470,7 @@ tasks.withType<Detekt>().configureEach {
 /*
  * Mimics all static checks that run on CI.
  * Note that this task is intended to run locally (not on CI), because on CI we prefer to have parallel execution
- * and separate reports for each of the checks (multiple statuses eg. on github PR page).
+ * and separate reports for each of the checks (multiple statuses e.g. on GitHub PR page).
  */
 tasks.register("staticCheck", fun Task.() {
     group = "verification"

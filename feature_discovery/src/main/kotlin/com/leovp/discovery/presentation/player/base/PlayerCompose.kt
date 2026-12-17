@@ -248,7 +248,8 @@ private fun CommentItem(
                             Placeholder(
                                 width = 22.sp,
                                 height = 22.sp,
-                                placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
+                                placeholderVerticalAlign =
+                                    PlaceholderVerticalAlign.Center,
                             ),
                     ) {
                         Icon(

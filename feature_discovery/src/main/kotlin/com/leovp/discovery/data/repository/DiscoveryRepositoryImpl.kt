@@ -11,11 +11,11 @@ import com.leovp.discovery.domain.model.HomePageBlockModel
 import com.leovp.discovery.domain.model.PlaylistModel
 import com.leovp.discovery.domain.model.PrivateContentModel
 import com.leovp.discovery.domain.model.TopSongModel
+import com.leovp.discovery.domain.repository.ApiResult
 import com.leovp.discovery.domain.repository.DiscoveryRepository
 import com.leovp.feature.base.GlobalConst
 import com.leovp.feature.base.GlobalConst.PLAYLIST_SONG_SIZE
 import com.leovp.feature.base.http.model.ApiResponseModel
-import com.leovp.network.http.Result
 import com.leovp.network.http.net.result
 import javax.inject.Inject
 
@@ -29,7 +29,7 @@ class DiscoveryRepositoryImpl
         @Suppress("unused") private val dataSource: DiscoveryDataSource,
     ) : DiscoveryRepository {
         /** 首页-发现 */
-        override suspend fun getHomePageBlock(): Result<ApiResponseModel<HomePageBlockModel>> =
+        override suspend fun getHomePageBlock(): ApiResult<HomePageBlockModel> =
             result {
                 val respResult =
                     Get<HomePageBlockResponse>(
@@ -44,7 +44,7 @@ class DiscoveryRepositoryImpl
             }
 
         /** 获取独家放送 */
-        override suspend fun getPrivateContent(): Result<ApiResponseModel<List<PrivateContentModel>>> =
+        override suspend fun getPrivateContent(): ApiResult<List<PrivateContentModel>> =
             result {
                 val respResult =
                     Get<PrivateContentResponse>(
@@ -59,7 +59,7 @@ class DiscoveryRepositoryImpl
             }
 
         /** 获取推荐歌单 */
-        override suspend fun getRecommendPlaylist(): Result<ApiResponseModel<List<PlaylistModel>>> =
+        override suspend fun getRecommendPlaylist(): ApiResult<List<PlaylistModel>> =
             result {
                 val respResult =
                     Get<RecommendPlaylistResponse>(
@@ -76,9 +76,7 @@ class DiscoveryRepositoryImpl
             }
 
         /** 新歌速递 */
-        override suspend fun getTopSongs(
-            type: Int,
-        ): Result<ApiResponseModel<List<TopSongModel>>> =
+        override suspend fun getTopSongs(type: Int): ApiResult<List<TopSongModel>> =
             result {
                 val respResult =
                     Get<TopSongResponse>(GlobalConst.HTTP_GET_TOP_SONG) {

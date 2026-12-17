@@ -4,6 +4,7 @@ import com.leovp.discovery.domain.model.HomePageBlockModel
 import com.leovp.discovery.domain.model.PlaylistModel
 import com.leovp.discovery.domain.model.PrivateContentModel
 import com.leovp.discovery.domain.model.TopSongModel
+import com.leovp.discovery.domain.repository.ApiResult
 import com.leovp.discovery.domain.repository.DiscoveryRepository
 import com.leovp.discovery.testdata.local.datasource.LocalDiscoveryDataSource
 import com.leovp.feature.base.http.model.ApiResponseModel
@@ -19,7 +20,7 @@ class PreviewDiscoveryRepositoryImpl
     constructor(
         private val dataSource: LocalDiscoveryDataSource,
     ) : DiscoveryRepository {
-        override suspend fun getHomePageBlock(): Result<ApiResponseModel<HomePageBlockModel>> =
+        override suspend fun getHomePageBlock(): ApiResult<HomePageBlockModel> =
             Result.Success(
                 ApiResponseModel(
                     code = 200,
@@ -28,7 +29,7 @@ class PreviewDiscoveryRepositoryImpl
                 ),
             )
 
-        override suspend fun getPrivateContent(): Result<ApiResponseModel<List<PrivateContentModel>>> =
+        override suspend fun getPrivateContent(): ApiResult<List<PrivateContentModel>> =
             Result.Success(
                 ApiResponseModel(
                     code = 200,
@@ -37,7 +38,7 @@ class PreviewDiscoveryRepositoryImpl
                 ),
             )
 
-        override suspend fun getRecommendPlaylist(): Result<ApiResponseModel<List<PlaylistModel>>> =
+        override suspend fun getRecommendPlaylist(): ApiResult<List<PlaylistModel>> =
             Result.Success(
                 ApiResponseModel(
                     code = 200,
@@ -46,9 +47,7 @@ class PreviewDiscoveryRepositoryImpl
                 ),
             )
 
-        override suspend fun getTopSongs(
-            type: Int,
-        ): Result<ApiResponseModel<List<TopSongModel>>> =
+        override suspend fun getTopSongs(type: Int): ApiResult<List<TopSongModel>> =
             Result.Success(
                 ApiResponseModel(
                     code = 200,

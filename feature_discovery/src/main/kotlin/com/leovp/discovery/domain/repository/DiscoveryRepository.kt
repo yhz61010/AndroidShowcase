@@ -7,6 +7,8 @@ import com.leovp.discovery.domain.model.TopSongModel
 import com.leovp.feature.base.http.model.ApiResponseModel
 import com.leovp.network.http.Result
 
+internal typealias ApiResult<T> = Result<ApiResponseModel<T>>
+
 /**
  * Author: Michael Leo
  * Date: 2023/7/25 08:37
